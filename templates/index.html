@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBot - AI Healthcare Assistant</title>
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- JS Dependencies -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Background Elements for Visual Depth -->
+    <div class="bg-circle c1"></div>
+    <div class="bg-circle c2"></div>
+
+    <!-- Main Container -->
+    <div class="chat-container">
+
+        <!-- Sidebar Section -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-heartbeat brand-icon"></i>
+                <span class="brand-text">MediBot</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat Consultation</span>
+                </li>
+                <li class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </li>
+                <li class="nav-item">
+                    <i class="fas fa-file-medical"></i>
+                    <span>Reports</span>
+                </li>
+                <li class="nav-item" onclick="document.getElementById('aboutModal').classList.add('active')">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About AI</span>
+                </li>
+                <li class="nav-item" onclick="document.getElementById('termsModal').classList.add('active')">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Terms of Service</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <h4>Guest User</h4>
+                        <span>Basic Plan</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Interface -->
+        <main class="main-chat">
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="header-info">
+                    <div class="avatar-container">
+                        <i class="fas fa-user-md"></i>
+                        <div class="status-dot"></div>
+                    </div>
+                    <div>
+                        <h1>Dr. AI Assistant</h1>
+                        <p>Always online • Powered by Neural Networks</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button id="clearBtn" class="clear-btn" title="Clear Conversation">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <a href="tel:911" class="emergency-btn" title="Call Emergency Services">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Emergency</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Chat Output Area -->
+            <div class="chat-box" id="chatbox">
+                <!-- Greeting Message -->
+                <div class="message bot">
+                    <div class="message-content">
+                        <strong>Welcome to MediBot! 🏥</strong>
+                        <br><br>
+                        I am your AI-powered healthcare assistant. I can help you with:
+                        <ul>
+                            <li>Symptom analysis</li>
+                            <li>First aid advice</li>
+                            <li>General health queries</li>
+                        </ul>
+                        <br>
+                        <em>How are you feeling today?</em>
+                    </div>
+                    <div class="timestamp">Just now</div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <form class="chat-input-area" id="chatForm">
+                <input type="text" id="textInput"
+                    placeholder="Describe your symptoms (e.g., 'I have a headache and fever')..." autocomplete="off"
+                    required>
+                <button type="submit" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>About MediBot AI</h2>
+                <button class="close-modal" onclick="document.getElementById('aboutModal').classList.remove('active')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>MediBot is an advanced AI system trained on a comprehensive dataset of medical symptoms and
+                    treatments.</p>
+                <br>
+                <h3>Technology Stack</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Backend:</strong> Python, Flask, TensorFlow</li>
+                    <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+                    <li><strong>NLP:</strong> NLTK for specialized text processing</li>
+                </ul>
+                <br>
+                <p>Designed to provide quick, reliable, and accessible health information 24/7.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal-overlay" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Medical Disclaimer</h2>
+                <button class="close-modal" onclick="document.getElementById('termsModal').classList.remove('active')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="background: #fff5f5; border-left: 4px solid #e53e3e; padding: 15px; margin-bottom: 20px;">
+                    <strong style="color: #c53030;">IMPORTANT: Not a Substitute for Professional Advice</strong>
+                </div>
+                <p>The information provided by MediBot is for informational purposes only. It is not intended to be a
+                    substitute for professional medical advice, diagnosis, or treatment.</p>
+                <br>
+                <ul>
+                    <li>Always seek the advice of your physician or qualified health provider.</li>
+                    <li>Never disregard professional medical advice because of something you have read here.</li>
+                    <li><strong>If you think you may have a medical emergency, call your doctor or 911
+                            immediately.</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates for Dynamic Content (Advanced Structure) -->
+
+    <!-- User Message Template -->
+    <template id="userMsgTemplate">
+        <div class="message user">
+            <div class="message-content"></div>
+            <div class="timestamp">Just now</div>
+        </div>
+    </template>
+
+    <!-- Bot Message Template -->
+    <template id="botMsgTemplate">
+        <div class="message bot">
+            <div class="message-content"></div>
+            <div class="timestamp">Just now</div>
+        </div>
+    </template>
+
+    <!-- Loading Template -->
+    <template id="loadingTemplate">
+        <div class="message bot typing-indicator" id="typing">
+            <div class="message-content">
+                <span>Analyzing symptoms...</span>
+                <div class="dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Inline script for Modal behaviors to ensure they work even if external script has issues
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Add active state to nav items
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (!item.getAttribute('onclick')) {
+                    navItems.forEach(n => n.classList.remove('active'));
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
